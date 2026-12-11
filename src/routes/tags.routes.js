@@ -7,13 +7,14 @@ const {
   updateTag,
   deleteTag,
 } = require("../controllers/tags.controller");
+const adminChecker = require("../middlewares/admin-checker");
 
 const TagsRouter = Router();
 
 TagsRouter.get("/get_all_tags", getAllTags);
-TagsRouter.get("/get_one_tag", getTagbySlug);
-TagsRouter.post("/addTag", authenticate, addTag);
-TagsRouter.put("/update_tag", authenticate, updateTag);
-TagsRouter.delete("/delete_tag", authenticate, deleteTag);
+TagsRouter.get("/get_one_tag/:id", getTagbySlug);
+TagsRouter.post("/addTag", authenticate, adminChecker, addTag);
+TagsRouter.put("/update_tag/:id", authenticate, adminChecker, updateTag);
+TagsRouter.delete("/delete_tag/:id", authenticate, adminChecker, deleteTag);
 
 module.exports = TagsRouter;

@@ -1,36 +1,34 @@
-const fs = require('fs');
-const path = require('path');
-const { fileTypeFromFile } = require('file-type');
+const fs = require("fs");
+const path = require("path");
+const { fileTypeFromFile } = require("file-type");
 
-const uploadPath = path.join(__dirname, '..', 'uploads', 'news');
-
-if (!fs.existsSync(uploadPath)) {
-  fs.mkdirSync(uploadPath, { recursive: true });
-}
+const uploadPath = path.join(__dirname, "..", "uploads", "images");
 
 class FileService {
   async verifyMagicBytes(filePath) {
+    const { fileTypeFromFile } = await import("file-type");
+
     const type = await fileTypeFromFile(filePath);
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
-    if (!type || !allowedTypes.includes(type.mime)) {
-      return false;
-    }
-    return true;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    return Boolean(type && allowedTypes.includes(type.mime));
   }
 
   deleteFile(filename) {
     try {
       const filePath = path.join(uploadPath, filename);
+
       if (fs.existsSync(filePath)) {
         fs.unlinkSync(filePath);
       }
     } catch (error) {
-      console.error(`Faylni o'chirishda xatolik: ${error.message}`);
+      console.error("File delete error:", error.message);
     }
   }
 
   deleteFiles(filenames = []) {
-    filenames.forEach(filename => this.deleteFile(filename));
+    filenames.forEach((filename) => this.deleteFile(filename));
   }
 }
 

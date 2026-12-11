@@ -5,7 +5,7 @@ const CustomErrorHandler = require("../error/error.js");
 
 const getAllTags = async (req, res, next) => {
   try {
-    const tags = tagSchema.find().sort("name");
+    const tags = await tagSchema.find().sort("name");
     res.status(200).json({
       total: tags.length,
       data: tags,
@@ -31,10 +31,8 @@ const getTagbySlug = async (req, res, next) => {
 const addTag = async (req, res, next) => {
   try {
     const { name } = req.body;
-    if (!name || !name.trim()) {
-      throw CustomErrorHandler;
-    }
-    const existingTag = await Tag.findOne({
+    
+    const existingTag = await tagSchema.findOne({
       name: { $regex: `^${name.trim()}$`, $options: "i" },
     });
     if (existingTag) {
